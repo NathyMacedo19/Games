@@ -1,0 +1,28 @@
+# Unity: folders Unity recreates by itself
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Builds (the game is published as a GitHub Release and on itch.io)
+/[Bb]uilds/
+/[Bb]uild/
+*.zip
+
+# IDE and OS files
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.suo
+*.user
+*.pidb
+*.booproj
+*.unityproj
+*.tmp
+.DS_Store
+Thumbs.db
