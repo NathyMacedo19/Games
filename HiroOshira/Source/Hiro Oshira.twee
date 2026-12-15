@@ -1,0 +1,333 @@
+:: StoryTitle
+Hiro Oshira
+
+
+:: StoryData
+{
+  "ifid": "85955631-6D0C-4BD1-9835-50ED1CE063A4",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "Beginning",
+  "zoom": 1
+}
+
+
+:: StoryStylesheet [stylesheet]
+/* Scene images: one rule for the whole story instead of a <style> block in every passage */
+img.scene {
+    display: block;
+    width: 400px;
+    max-width: 100%;
+    height: auto;
+    margin: 1em auto;
+}
+img.scene-wide {
+    width: 800px;
+}
+img.scene-small {
+    width: 300px;
+}
+
+/* Choices: bigger click area and clear hover/focus state */
+tw-link, tw-enchantment > tw-link {
+    display: inline-block;
+    color: #8fb4ff;
+    padding: 0.3em 0.2em;
+}
+tw-link:hover, tw-link:focus {
+    text-decoration: underline;
+}
+
+/* Background image for passages tagged "dungeon" */
+tw-story[tags~="dungeon"] {
+    background-image: url("https://static.wixstatic.com/media/3c95ff_e1602bc650904d3bba853c38547ab8c7~mv2.jpg");
+    background-size: cover;
+}
+/* Dark panel behind the text so it stays readable over the background image */
+tw-story[tags~="dungeon"] tw-passage {
+    background-color: rgba(0, 0, 0, 0.75);
+    padding: 1.5em;
+    border-radius: 8px;
+}
+
+/* Visited links: Harlowe's default dark purple is hard to read on black */
+tw-link.visited, .enchantment-link.visited {
+    color: #c3a6ff;
+}
+
+
+:: StoryJavaScript [script]
+/* Browsers block music until the player interacts with the page.
+   On the first click or key press, start any scene music that was blocked. */
+(function () {
+  function resume() {
+    document.querySelectorAll("audio[autoplay]").forEach(function (a) {
+      if (a.paused) { a.play().catch(function () {}); }
+    });
+  }
+  document.addEventListener("click", resume, true);
+  document.addEventListener("keydown", resume, true);
+})();
+
+
+:: Beginning {"position":"550,0","size":"100,100"}
+###(text-colour:yellow)[(t8n:"dissolve")+(text-style:"bold")[(align:"=><=")+(box:"X")[Hiro Oshira]]]
+
+<img class="scene" alt="Hiro Oshira, the main character" src="https://static.wixstatic.com/media/3c95ff_ea2a5a0e3d9d447a822ef64ad5eaf187~mv2.jpg">
+
+(box:"X")[You are now called ''Hiro Oshira'', a low-level hunter who only takes easy missions to earn money for your sister's cancer treatment. One day, during a hunt in a (text-colour:orange)[low-level dungeon], your life changed drastically.
+
+You wake up in a dark place. Everything around you is unfamiliar and silent. Looking at your body, you notice a strange mark glowing on your hand. You remember being struck by a mysterious energy days ago, but the only thing left is this mark.]
+
+**[[Investigate the mark|InvestigateMark]]**
+**[[Try to remember how you got here|TryToRemember]]**
+
+<audio src="music/open.mp3" autoplay loop></audio>
+
+
+:: InvestigateMark [dungeon] {"position":"350,125","size":"100,100"}
+(box:"X")[The mark on your hand glows brightly, and you feel a surge of energy coursing through your body. Suddenly, you hear footsteps approaching. A hooded figure appears before you and says:
+(text-style:"bold")[(text-colour:orange)["You have been chosen. Your fate is now bound to the (text-style:"shadow")[''power of vampires, wolves, sorcerers and shadows.'']"]]]
+
+**[[Accept the offer and embrace the powers|AcceptPowers]]**
+**[[Reject it and try to escape|RejectPowers]]**
+
+
+:: TryToRemember {"position":"700,150","size":"100,100"}
+(box:"X")[You try to focus, but your memories are blurry. What happened to you? What is this mark? You feel that the time to act is approaching. Something big is about to happen.]
+
+**[[Investigate the mark|InvestigateMark]]**
+**[[Try to get out of there|Escape]]**
+
+
+:: AcceptPowers {"position":"275,250","size":"100,100"}
+(box:"X")[You feel an (text-colour:yellow)[immense power] taking over your body, and a wave of heat runs through your muscles. In the distance, ''(text-colour:grey)[shadowy creatures]'' appear, ready to attack you.]
+
+<img class="scene" alt="Shadow creatures getting ready to attack" src="https://static.wixstatic.com/media/3c95ff_7986f7e64deb4e57aabd2bf65b6d96d8~mv2.jpg">
+
+**[[Use the power of shadow to blind enemies|ShadowPower]]**
+**[[Unleash the power of wolves to attack directly|WolfPower]]**
+
+<audio src="https://static.wixstatic.com/mp3/3c95ff_e5715a7034cc4f3fbfeb581c349b1ec2.mp3" autoplay></audio>
+
+
+:: RejectPowers {"position":"525,250","size":"100,100"}
+(box:"X")[You decide that you don't want to be part of something so big and try to run away, but soon you find yourself surrounded by shadows. ''(text-colour:grey)[The hooded figure approaches, smiling.]'']
+
+<img class="scene" alt="Shadow creatures surrounding you" src="https://static.wixstatic.com/media/3c95ff_7986f7e64deb4e57aabd2bf65b6d96d8~mv2.jpg">
+
+**[[Fight with your own strength|Fight]]**
+**[[Ask for help|Ask for Help]]**
+
+
+:: ShadowPower {"position":"100,400","size":"100,100"}
+<img class="scene" alt="A cloud of shadows blinding the enemies" src="https://static.wixstatic.com/media/3c95ff_7986f7e64deb4e57aabd2bf65b6d96d8~mv2.jpg">
+
+(box:"X")[You (text-style:"emboss")[raise your hands], summoning a cloud of shadows that blinds your enemies, causing them to stumble and (text-style:"shudder")[fall to the ground.]]
+
+**[[Explore the area|Explore]]**
+
+<audio src="https://static.wixstatic.com/mp3/3c95ff_e5715a7034cc4f3fbfeb581c349b1ec2.mp3" autoplay></audio>
+
+
+:: WolfPower {"position":"275,400","size":"100,100"}
+<img class="scene scene-wide" alt="Wolves rising from the shadows to attack" src="https://static.wixstatic.com/media/3c95ff_d7dd52e6ba8042bbb080c9270abfd9fe~mv2.jpg">
+
+(box:"X")[(text-colour:cyan)[(text-style:"rumble")[You let out a war cry]], calling forth the wolves from your shadows. They attack with ferocity, devouring your enemies one by one.]
+
+**[[Search for allies|SearchAllies]]**
+**[[Escape from battle|Escape]]**
+
+<audio src="music/wolf.mp3" autoplay loop></audio>
+
+
+:: Explore {"position":"100,525","size":"100,100"}
+(box:"X")[With your enemies disoriented, you take the opportunity to investigate your surroundings. Your eyes adjust to the dim light as you move forward, feeling the cold of the shadows on your skin. (text-colour:orange)[''However, something huge appears and you find yourself with no way out.'']]
+
+<img class="scene" alt="A huge creature blocking the way" src="https://static.wixstatic.com/media/3c95ff_53a69f3232ce49f1b5ae1fa8617c937a~mv2.jpg">
+
+**[[Fight with your own strength|Fight]]**
+**[[Ask for help|Ask for Help]]**
+
+
+:: Fight {"position":"475,500","size":"100,100"}
+(box:"X")[You clench your fists, feeling a surge of anger and determination. No matter how weak your skills still are, you will not give up without a fight.]
+
+<img class="scene" alt="Shadow creatures closing in for the fight" src="https://static.wixstatic.com/media/3c95ff_35f2798b337c4585b158b7d145a3e9b8~mv2.jpg">
+
+(box:"X")[The first shadow that approaches is faster than you imagined, but you manage to dodge it and punch the air, trying to grab something. Your strength is limited, but you use your fury as fuel. A second shadow appears, and you realise that the fight will be harder than you imagined. Each movement is more tiring, but you will not stop.]
+
+**[[Keep fighting until the end|FightUntilTheEnd]]**
+**[[Try to escape while you still can|RunFight]]**
+
+<audio src="https://static.wixstatic.com/mp3/3c95ff_e5715a7034cc4f3fbfeb581c349b1ec2.mp3" autoplay></audio>
+
+
+:: Ask for Help {"position":"600,500","size":"100,100"}
+(box:"X")[Fear begins to take hold of you, and a sense of desperation grips your heart. There is no way to face this alone. With your mind clouded, you scream, calling for any kind of help.]
+
+##(text-colour:yellow)[(text-style:"bold")[''"Someone! I need help!"'']]
+
+(box:"X")[The hooded figure, with a wry smile, watches your vulnerability. (text-colour:red)["''Do you think anyone will come? They can't save you.''"]
+But before you can react, a new sound echoes. From somewhere in the shadows comes a voice you recognise. (text-colour:lime)["''Do not fear. We are with you.''"]]
+
+**[[Search for allies|SearchAllies]]**
+
+
+:: FightUntilTheEnd {"position":"475,625","size":"100,100"}
+(box:"X")[You take a deep breath, feeling every muscle in your body cry out for rest, but your anger and determination are stronger. The shadows keep appearing, but you face them without hesitation.]
+
+<img class="scene scene-wide" alt="Hiro fighting a crowd of shadow creatures" src="https://static.wixstatic.com/media/3c95ff_7986f7e64deb4e57aabd2bf65b6d96d8~mv2.jpg">
+
+(box:"X")[Each blow you land makes the shadows retreat a little, but there are many of them.
+
+The fight becomes a desperate dance of attacks and defences, but you do not give up. Each blow seems weaker than the last, and exhaustion begins to take over.
+
+''(text-colour:lime)[However, something inside you awakens.]'' You need a final blow, something that will end this once and for all. //You close your eyes and try to concentrate, searching within yourself for a source of power that you do not yet fully understand.// The energy flowing through your mark begins to intensify.
+
+''(text-colour:orange)[You feel a wave of heat running through your veins and, for a moment, your hands glow with a dark light.]'' The aura around your body becomes visible, a mixture of shadows and pure energy. You feel stronger, faster, more capable of dealing with the shadows.
+
+However, your blows are still not strong enough to defeat them, and you desperately need allies.]
+
+**[[Search for allies|SearchAllies]]**
+
+<audio src="https://static.wixstatic.com/mp3/3c95ff_e5715a7034cc4f3fbfeb581c349b1ec2.mp3" autoplay></audio>
+
+
+:: RunFight {"position":"650,625","size":"100,100"}
+(box:"X")[You realise that you won't be able to keep up the fight for much longer. With a quick movement, you break away from the shadows and run towards a dark path on your left. Your breathing is fast and your muscles are burning, but adrenaline is in control.
+
+However, the shadows seem to be everywhere. As you run, they move in a more coordinated way, closing off every way out. The only free path is a hole ahead. (text-style:"smear")[''And so, without hesitation, you throw yourself into the unknown.'']]
+
+**[[Jump into the hole|Escape]]**
+
+
+:: Escape [The-End] {"position":"900,150","size":"100,100"}
+(box:"X")[The feeling of imminent danger grows as you look around. Shadows seem to move on their own, and the air is heavy. Without knowing exactly what is happening, your survival instinct screams at you to get out. You quickly get up and look for a way out.
+
+You walk down a (bg:black)[(text-style:"shadow")[dark]] corridor where each step echoes, and you realise you have stepped on a trapdoor. You open it, go down and find a cave with a rusty gate. With great difficulty, you open it and find yourself free in a deserted alley. Without knowing what happened, or what this mark will bring, you run away and try to hide from everyone.
+
+You do not know yet that this will not stop them from finding you...]
+
+##(align:"=><=")+(box:"X")[(text-colour:red)[(text-style:"emboss","fade-in-out")[''Because you have no escape.'']]]
+
+(align:"=><=")+(box:"X")[**[[Start over|Beginning]]**]
+
+
+:: SearchAllies {"position":"300,550","size":"100,100"}
+(box:"X")[In the battle, you meet an exiled vampire, a mysterious sorceress and a ferocious wolf. They offer to help you, but each has their own hidden agenda. Since you are now bound to the power of vampires, wolves, sorcerers and shadows, you must find a way to work together.]
+
+<img class="scene" alt="Red-hooded warriors fighting in a dungeon" src="https://static.wixstatic.com/media/3c95ff_1b1a2f4fea5048bc8246ef1c52adbe86~mv2.jpg">
+
+**[[Trust the vampire, who promises help in exchange for loyalty|TrustVampire]]**
+**[[Distrust the sorceress, who hides dark secrets|DistrustSorceress]]**
+
+
+:: TrustVampire {"position":"300,700","size":"100,100"}
+<img class="scene" alt="The exiled vampire" src="https://static.wixstatic.com/media/3c95ff_5e9fcfdee0064b4f8a0b12aed6328db7~mv2.jpg">
+
+(box:"X")[The vampire offers loyalty, but only if you promise to rule by his side. He cares nothing for the rest of the world, only for power.]
+
+**[[Accept his offer and seize power|EndingTyrant]]**
+**[[Reject him and continue alone|EndingSolitary]]**
+
+<audio src="music/vampire.mp3" autoplay loop></audio>
+
+
+:: DistrustSorceress {"position":"462.5,750","size":"100,100"}
+<img class="scene" alt="The sorceress" src="https://static.wixstatic.com/media/3c95ff_2aec9c048f574c17b01a930bbf3eda61~mv2.jpg">
+
+(box:"X")[The sorceress seems to be hiding something, and you feel you can't trust her completely. Her magic is powerful, but there seems to be something darker behind her words.]
+
+**[[Force the sorceress to reveal her secrets|ForceWitch]]**
+**[[Destroy the sorceress and take her power|LeaveWitch]]**
+
+<audio src="music/sorceress.mp3" autoplay loop></audio>
+
+
+:: ForceWitch {"position":"500,875","size":"100,100"}
+<img class="scene" alt="The sorceress" src="https://static.wixstatic.com/media/3c95ff_2aec9c048f574c17b01a930bbf3eda61~mv2.jpg">
+
+(box:"X")[The sorceress cracks under your pressure and reveals that she is being controlled by an even greater force. Now you have one more choice to make.]
+
+**[[Join forces with the sorceress to destroy the greater threat|JoinForces]]**
+
+<audio src="music/sorceress.mp3" autoplay loop></audio>
+
+
+:: EndingTyrant {"position":"225,875","size":"100,100"}
+(box:"X")[You, now more powerful than ever, begin to rule with an iron fist. The world fears your strength and no one is left to challenge your authority.]
+
+<img class="scene scene-wide" alt="The vampire at your side as you rule" src="https://static.wixstatic.com/media/3c95ff_2aec9c048f574c17b01a930bbf3eda61~mv2.jpg">
+
+(align:"=><=")+(box:"X")[**[[Continue|TheTruth]]**]
+
+<audio src="music/vampire.mp3" autoplay loop></audio>
+
+
+:: EndingSolitary {"position":"350,875","size":"100,100"}
+(box:"X")[You turn away from everyone and choose to rule alone. You are powerful, but loneliness is your constant companion. Your kingdom is silent, but safe.]
+
+<img class="scene scene-wide" alt="Hiro alone on the throne" src="https://static.wixstatic.com/media/3c95ff_7f13b2cf8d234e309fee86f731d11652~mv2.jpg">
+
+(align:"=><=")+(box:"X")[**[[Continue|TheTruth]]**]
+
+
+:: JoinForces {"position":"500,1025","size":"100,100"}
+(box:"X")[You decide to form an alliance with the sorceress to defeat the greater threat. Together, you face her master, a cosmic creature of unimaginable power. The fight is intense, but your union is stronger than any outside force. By defeating the master, you free the world from tyranny.
+(text-colour:magenta)[''Love awakens between the two of you, and you bring peace and stability, ruling with wisdom and power. Your alliance becomes a legend for generations to come.'']]
+
+<img class="scene scene-small" alt="Hiro Oshira" src="https://static.wixstatic.com/media/3c95ff_7f13b2cf8d234e309fee86f731d11652~mv2.jpg">
+<img class="scene scene-small" alt="The sorceress" src="https://static.wixstatic.com/media/3c95ff_2aec9c048f574c17b01a930bbf3eda61~mv2.jpg">
+
+(align:"=><=")+(box:"X")[**[[Continue|TheTruth]]**]
+
+<audio src="music/sorceress.mp3" autoplay loop></audio>
+
+
+:: LeaveWitch {"position":"625,875","size":"100,100"}
+<img class="scene" alt="The sorceress" src="https://static.wixstatic.com/media/3c95ff_2aec9c048f574c17b01a930bbf3eda61~mv2.jpg">
+
+(box:"X")[You do not trust the sorceress and decide to destroy her. With a burst of energy, (text-colour:cyan)[''you defeat her and absorb her magic''], becoming more powerful than ever. With her power in your hands, you challenge (text-colour:"#c58cff")[(text-style:"emboss")[''the dark master in an epic battle'']]. The battle is fierce and, although you have the upper hand, the cost is high.
+//''In the end, you win, but (text-style:"underline")[the land is devastated] and (text-style:"underline")[(text-colour:red)[your soul is taken by the darkness].]''//]
+
+(align:"=><=")+(box:"X")[**[[Continue|TheTruth]]**]
+
+<audio src="music/sorceress.mp3" autoplay loop></audio>
+
+
+:: TheTruth {"position":"700,1100","size":"100,100"}
+(box:"X")[You finally reach the heart of the darkness and discover the truth: the force that controlled everything was not just an enemy...]
+
+##(align:"=><=")+(box:"X")[(text-colour:magenta)[it was you!]]
+
+(box:"X")[Or at least, an old version of you, corrupted by absolute power.
+//The final battle takes place within your own mind, a fight against your distorted reflection.//]
+
+<img class="scene" alt="Hiro Oshira" src="https://static.wixstatic.com/media/3c95ff_7f13b2cf8d234e309fee86f731d11652~mv2.jpg">
+<img class="scene" alt="Your distorted reflection" src="https://static.wixstatic.com/media/3c95ff_2aec9c048f574c17b01a930bbf3eda61~mv2.jpg">
+
+**With the final blow, you decide:**
+
+**[[Accept your destiny and become the new controlling force of the world|AcceptDestiny]]**
+**[[Destroy yourself to break the cycle and free everyone dominated by the darkness|BreakTheCycle]]**
+
+<audio src="https://static.wixstatic.com/mp3/3c95ff_39a44142360a4261bd47b4e017213b3e.mp3" autoplay loop></audio>
+
+
+:: AcceptDestiny [The-End] {"position":"625,1250","size":"100,100"}
+(box:"X")[(text-colour:"#9fd3ff")[''You accept your destiny and become the new controlling force of the world.'']
+The world moves on, but it is forever marked by your existence.]
+
+##(align:"=><=")+(box:"X")[(text-colour:yellow)[THE END]]
+
+(align:"=><=")+(box:"X")[**[[Start over|Beginning]]**]
+
+
+:: BreakTheCycle [The-End] {"position":"775,1250","size":"100,100"}
+(box:"X")[(text-colour:"#9fd3ff")[''You destroy yourself to break the cycle, sacrificing yourself to free everyone dominated by the darkness.'']
+The world moves on, but it is forever marked by your existence.]
+
+##(align:"=><=")+(box:"X")[(text-colour:yellow)[THE END]]
+
+(align:"=><=")+(box:"X")[**[[Start over|Beginning]]**]
