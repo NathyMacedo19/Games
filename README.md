@@ -1,8 +1,8 @@
+![Nathalia Macedo: Computing student, games and UX](.github/banner.png)
+
 # Games
 
 Games I have made during my BSc in Computing at Dorset College Dublin.
-
-![Tyre Break](TyreBreak/Docs/menu.png)
 
 | Game | Description | Play |
 |---|---|---|
