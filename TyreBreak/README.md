@@ -1,5 +1,7 @@
 # Tyre Break
 
+![Tyre Break main menu](Docs/menu.png)
+
 A one-button racing puzzle about choosing the right tyre at the right moment.
 Prototype made in Unity for the Game Design module (CA2) at Dorset College Dublin.
 
